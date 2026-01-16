@@ -1,0 +1,4 @@
+﻿name,website,email,phone,industry,company_size,address,city,state,country,postal_code,description,founded_year,revenue,source,scraped_at,notes
+TechCorp Solutions,https://techcorp.example.com,contact@techcorp.example.com,+1-555-0123,Technology,51-200,,San Francisco,CA,USA,,Leading technology solutions provider,2015,,csv,,
+HealthPlus Medical,https://healthplus.example.com,info@healthplus.example.com,,Healthcare,201-1000,,Boston,MA,USA,,Healthcare services and medical equipment,2010,,csv,,
+Green Finance Group,https://greenfinance.example.com,hello@greenfinance.example.com,,Finance,1000+,,New York,NY,USA,,Sustainable investment solutions,2008,,csv,,
