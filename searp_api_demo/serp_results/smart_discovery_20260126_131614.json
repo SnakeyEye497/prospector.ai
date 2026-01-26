@@ -1,0 +1,556 @@
+{
+  "discovery_metadata": {
+    "queries_generated": 20,
+    "queries_executed": 15,
+    "total_results": 82,
+    "unique_companies": 27,
+    "linkedin_profiles": 4,
+    "crunchbase_profiles": 1,
+    "company_websites": 11,
+    "google_maps_results": 11,
+    "processing_time_seconds": 64.4,
+    "timestamp": "2026-01-26T13:16:14.643374"
+  },
+  "queries_used": [
+    {
+      "query": "site:linkedin.com/company \"AI\" \"India\"",
+      "type": "linkedin_company"
+    },
+    {
+      "query": "site:linkedin.com/company \"AI\" \"USA\"",
+      "type": "linkedin_company"
+    },
+    {
+      "query": "site:linkedin.com/company \"Machine Learning\" \"India\"",
+      "type": "linkedin_company"
+    },
+    {
+      "query": "site:linkedin.com/company \"Machine Learning\" \"USA\"",
+      "type": "linkedin_company"
+    },
+    {
+      "query": "\"AI\" jobs in \"India\" site:*.com/careers -indeed -linkedin -glassdoor",
+      "type": "careers_page"
+    },
+    {
+      "query": "\"AI\" jobs in \"USA\" site:*.com/careers -indeed -linkedin -glassdoor",
+      "type": "careers_page"
+    },
+    {
+      "query": "\"Machine Learning\" jobs in \"India\" site:*.com/careers -indeed -linkedin -glassdoor",
+      "type": "careers_page"
+    },
+    {
+      "query": "\"Machine Learning\" jobs in \"USA\" site:*.com/careers -indeed -linkedin -glassdoor",
+      "type": "careers_page"
+    },
+    {
+      "query": "AI companies near India",
+      "type": "google_maps"
+    },
+    {
+      "query": "Machine Learning companies near India",
+      "type": "google_maps"
+    },
+    {
+      "query": "site:crunchbase.com/organization \"AI\" \"India\"",
+      "type": "crunchbase"
+    },
+    {
+      "query": "site:crunchbase.com/organization \"Machine Learning\" \"India\"",
+      "type": "crunchbase"
+    },
+    {
+      "query": "\"computer vision\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "type": "product_search"
+    },
+    {
+      "query": "\"computer vision\" \"Machine Learning\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "type": "product_search"
+    },
+    {
+      "query": "\"NLP\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "type": "product_search"
+    }
+  ],
+  "companies": [
+    {
+      "query_used": "site:linkedin.com/company \"AI\" \"India\"",
+      "query_type": "linkedin_company",
+      "expected_result": "company_profile",
+      "found_at": "2026-01-26T13:15:12.493628",
+      "source_type": "linkedin",
+      "title": "IndiaAI",
+      "link": "https://in.linkedin.com/company/indiaai",
+      "domain": "in.linkedin.com",
+      "snippet": "IndiaAI is India's National AI Mission which is enabling building AI in India for All. An initiative of MEITY.",
+      "company_name": "Indiaai",
+      "linkedin_profile": "https://in.linkedin.com/company/indiaai",
+      "detected_location": "Machine Learning, Artificial Intelligence",
+      "quality_score": 0.85
+    },
+    {
+      "query_used": "site:linkedin.com/company \"AI\" \"USA\"",
+      "query_type": "linkedin_company",
+      "expected_result": "company_profile",
+      "found_at": "2026-01-26T13:15:16.248641",
+      "source_type": "linkedin",
+      "title": "The AI Agency USA",
+      "link": "https://www.linkedin.com/company/the-ai-agency-usa",
+      "domain": "linkedin.com",
+      "snippet": "The AI Agency USA. Technology, Information and Media. Las Vegas, NV 54 followers. Custom AI solutions to enhance & streamline your business.",
+      "company_name": "The Ai Agency Usa",
+      "linkedin_profile": "https://www.linkedin.com/company/the-ai-agency-usa",
+      "detected_location": "Technology, Information",
+      "quality_score": 0.85
+    },
+    {
+      "query_used": "site:linkedin.com/company \"Machine Learning\" \"USA\"",
+      "query_type": "linkedin_company",
+      "expected_result": "company_profile",
+      "found_at": "2026-01-26T13:15:24.611344",
+      "source_type": "linkedin",
+      "title": "Machine Learning Mastery",
+      "link": "https://bo.linkedin.com/company/machine-learning-mastery?trk=ppro_cprof",
+      "domain": "bo.linkedin.com",
+      "snippet": "Machine Learning, Deep Learning, Python Machine Learning, R Machine Learning, Weka Machine Learning y Machine Learning Algorithms ... usa.ingrammicro.com/cep/app/ ...",
+      "company_name": "Machine Learning Mastery",
+      "linkedin_profile": "https://bo.linkedin.com/company/machine-learning-mastery?trk=ppro_cprof",
+      "detected_location": "Machine Learning, Deep Learning",
+      "quality_score": 0.85
+    },
+    {
+      "query_used": "site:linkedin.com/company \"Machine Learning\" \"USA\"",
+      "query_type": "linkedin_company",
+      "expected_result": "company_profile",
+      "found_at": "2026-01-26T13:15:24.611344",
+      "source_type": "linkedin",
+      "title": "Oncorre Inc",
+      "link": "https://ca.linkedin.com/company/oncorre-inc-usa",
+      "domain": "ca.linkedin.com",
+      "snippet": "Oncorre, Inc. is a boutique digital transformation consultancy headquartered in Bridgewater, New Jersey, USA. ... Machine Learning Engineer jobs. 6,508 open ...",
+      "company_name": "Oncorre Inc Usa",
+      "linkedin_profile": "https://ca.linkedin.com/company/oncorre-inc-usa",
+      "detected_location": "Oncorre, Inc",
+      "quality_score": 0.85
+    },
+    {
+      "query_used": "\"AI\" jobs in \"India\" site:*.com/careers -indeed -linkedin -glassdoor",
+      "query_type": "careers_page",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:15:27.714674",
+      "source_type": "company_website",
+      "title": "Careers | OpenAI",
+      "link": "https://openai.com/careers/search/?l=d2b1576e-0e1e-4611-b587-6f65f326be14",
+      "domain": "openai.com",
+      "snippet": "Careers at OpenAI ; Account Director, Digital Natives. Sales ; Account Director, Large Enterprise. Sales ; AI Deployment Manager - India. Customer Success.",
+      "company_name": "Careers",
+      "detected_location": "Account Director, Digital Natives",
+      "phones_found": [
+        "+1 646 565 4133"
+      ],
+      "quality_score": 0.7
+    },
+    {
+      "query_used": "site:crunchbase.com/organization \"AI\" \"India\"",
+      "query_type": "crunchbase",
+      "expected_result": "startup_profile",
+      "found_at": "2026-01-26T13:15:50.144195",
+      "source_type": "crunchbase",
+      "title": "Tarah AI - Crunchbase Company Profile & Funding",
+      "link": "https://www.crunchbase.com/organization/tarah-ai",
+      "domain": "crunchbase.com",
+      "snippet": "​Tarah AI is an India-based consultancy specializing in big data and machine learning services. The company offers AI and machine learning consulting, ...",
+      "company_name": "Tarah Ai",
+      "crunchbase_profile": "https://www.crunchbase.com/organization/tarah-ai",
+      "detected_location": "Bengaluru, Karnataka",
+      "quality_score": 0.55
+    },
+    {
+      "query_used": "\"AI\" jobs in \"India\" site:*.com/careers -indeed -linkedin -glassdoor",
+      "query_type": "careers_page",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:15:27.716672",
+      "source_type": "company_website",
+      "title": "Applied Research Scientist - AI Models & Agents",
+      "link": "https://careers.amd.com/careers-home/jobs/73004?lang=en-us",
+      "domain": "careers.amd.com",
+      "snippet": "AMD | Careers Home is hiring a Applied Research Scientist - AI Models & Agents in Bangalore, India. Review all of the job details and apply today!",
+      "company_name": "Applied Research Scientist",
+      "detected_location": "Bangalore, India",
+      "quality_score": 0.45
+    },
+    {
+      "query_used": "\"AI\" jobs in \"India\" site:*.com/careers -indeed -linkedin -glassdoor",
+      "query_type": "careers_page",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:15:27.716672",
+      "source_type": "company_website",
+      "title": "Front-End Engineer - Gen-AI",
+      "link": "https://careers.qualcomm.com/careers/job/446706726624-front-end-engineer-gen-ai-hyderabad-telangana-india?domain=qualcomm.com",
+      "domain": "careers.qualcomm.com",
+      "snippet": "Job Posting Date. 2026-01-09. Company: Qualcomm India Private Limited ... job application data, including using AI-enabled functionalities.",
+      "company_name": "Front",
+      "detected_location": "Machine Learning Researcher, Senior",
+      "quality_score": 0.45
+    },
+    {
+      "query_used": "\"computer vision\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "query_type": "product_search",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:16:02.572671",
+      "source_type": "company_website",
+      "title": "AI-Based Computer Vision Development Services",
+      "link": "https://www.anavcloudsanalytics.ai/computer-vision-solutions/",
+      "domain": "anavcloudsanalytics.ai",
+      "snippet": "AnavClouds Analytics.ai delivers tailored computer vision development ... India. USA Office : 9169 W State St, #1186 Garden City, ID 83714 USA. info ...",
+      "company_name": "Anavcloudsanalytics",
+      "detected_location": "Garden City, ID",
+      "quality_score": 0.45
+    },
+    {
+      "query_used": "\"computer vision\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "query_type": "product_search",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:16:02.572671",
+      "source_type": "company_website",
+      "title": "Computer Vision Development Services",
+      "link": "https://weqtechnologies.com/services/computer-vision-development-services/",
+      "domain": "weqtechnologies.com",
+      "snippet": "... WEQ Technologies | Softwares, Web and ... Partner with a computer vision development company that combines technical skill with ethical AI design.",
+      "company_name": "Computer Vision Development Services",
+      "detected_location": "Softwares, Web",
+      "quality_score": 0.45
+    },
+    {
+      "query_used": "\"computer vision\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "query_type": "product_search",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:16:02.572671",
+      "source_type": "company_website",
+      "title": "AI-Powered Computer Vision Solutions for Automation",
+      "link": "https://www.indianic.com/computer-vision-services/",
+      "domain": "indianic.com",
+      "snippet": "Elevate your business with AI-driven Computer Vision services from IndiaNIC ... India. Second, B-201, Devarc Mall, S.G. Highway, Satellite, Ahmedabad ...",
+      "company_name": "Indianic",
+      "detected_location": "Highway, Satellite",
+      "quality_score": 0.45
+    },
+    {
+      "query_used": "AI companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:43.277490",
+      "source_type": "google_maps",
+      "company_name": "Ai India Innovations | Top Artificial Intelligence (AI) Company",
+      "address": "No 2, 405, Landmark Center, Satara Rd, in front of City Pride, Theater, Parvati Paytha, Pune, Maharashtra 411009, India",
+      "phone": "+91 82753 67267",
+      "website": "https://www.aiindia.ai/",
+      "rating": 4.6,
+      "reviews": 12,
+      "type": "Software company",
+      "domain": "aiindia.ai",
+      "link": "https://www.aiindia.ai/",
+      "coordinates": {
+        "latitude": 18.4888413,
+        "longitude": 73.8571272
+      },
+      "crunchbase_profile": "https://www.crunchbase.com/organization/india-gov-ai",
+      "detected_location": "New Delhi, Delhi",
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "AI companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:43.277490",
+      "source_type": "google_maps",
+      "company_name": "AI Lead Vision Pvt. Ltd",
+      "address": "#845, 7th Main, 22nd Cross Rd, 7th Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+      "phone": "+91 80502 43330",
+      "website": "http://aileadvision.com/",
+      "rating": 4.8,
+      "reviews": 40,
+      "type": "Software company",
+      "domain": "aileadvision.com",
+      "link": "http://aileadvision.com/",
+      "coordinates": {
+        "latitude": 12.909094999999999,
+        "longitude": 77.633144
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "AI companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:43.277490",
+      "source_type": "google_maps",
+      "company_name": "Indian AI Production",
+      "address": "Patrika Nagar, HITEC City, Hyderabad, Telangana 500081, India",
+      "phone": "+91 712 359 5622",
+      "website": "http://www.indianaiproduction.com/",
+      "rating": 5,
+      "reviews": 86,
+      "type": "Software company",
+      "domain": "indianaiproduction.com",
+      "link": "http://www.indianaiproduction.com/",
+      "coordinates": {
+        "latitude": 17.4503807,
+        "longitude": 78.3807125
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "AI companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:43.277490",
+      "source_type": "google_maps",
+      "company_name": "Hub-AI Technologies Private Limited",
+      "address": "C, 20, G Block Rd, G Block BKC, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra 400051, India",
+      "phone": "+91 73867 34901",
+      "website": "https://hubai.in/",
+      "rating": 4.6,
+      "reviews": 35,
+      "type": "Software company",
+      "domain": "hubai.in",
+      "link": "https://hubai.in/",
+      "coordinates": {
+        "latitude": 19.0631087,
+        "longitude": 72.8613388
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "AI companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:43.277490",
+      "source_type": "google_maps",
+      "company_name": "fxis.ai – The Original AI Company",
+      "address": "4th Floor, Sanskrut Building, Navrang Colony, Shreyas Colony, Navrangpura, Ahmedabad, Gujarat 380009, India",
+      "phone": "+91 98987 49300",
+      "website": "https://fxis.ai/",
+      "rating": 4.7,
+      "reviews": 42,
+      "type": "Software company",
+      "domain": "fxis.ai",
+      "link": "https://fxis.ai/",
+      "coordinates": {
+        "latitude": 23.037108999999997,
+        "longitude": 72.5679146
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "AI companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:43.277490",
+      "source_type": "google_maps",
+      "company_name": "AI Labs Pvt Ltd",
+      "address": "AI Labs Pvt Ltd Floor 1 & 2, Address:Plot 94 Road No:2, Sagar Society, Kamalapuri Colony, Banjara Hills, Hyderabad, Telangana 500034, India",
+      "phone": "+91 90000 79220",
+      "website": "https://ailabs.in/",
+      "rating": 3.6,
+      "reviews": 46,
+      "type": "Software company",
+      "domain": "ailabs.in",
+      "link": "https://ailabs.in/",
+      "coordinates": {
+        "latitude": 17.425835499999998,
+        "longitude": 78.432474
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "Machine Learning companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:46.184203",
+      "source_type": "google_maps",
+      "company_name": "YMinds Artificial Intelligence LLP",
+      "address": "Central Revenue Layout Post, 26, 6th Main Rd, S R K Nagar, Sri Balaji Krupa Layout, RK Hegde Nagar, Bengaluru, Karnataka 560077, India",
+      "phone": "+91 96633 36363",
+      "website": "https://yminds.ai/",
+      "rating": 5,
+      "reviews": 1,
+      "type": "Software company",
+      "domain": "yminds.ai",
+      "link": "https://yminds.ai/",
+      "coordinates": {
+        "latitude": 13.0683166,
+        "longitude": 77.6305687
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "Machine Learning companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:46.184203",
+      "source_type": "google_maps",
+      "company_name": "Equipped Analytical Intelligence (India) LLP",
+      "address": "1st Floor, Pioneer House, A45/50, A Block, Sector 16, Noida, Uttar Pradesh 201301, India",
+      "phone": "+91 88824 96249",
+      "website": "http://www.equipped.ai/",
+      "rating": 3.6,
+      "reviews": 11,
+      "type": "Software company",
+      "domain": "equipped.ai",
+      "link": "http://www.equipped.ai/",
+      "coordinates": {
+        "latitude": 28.57998,
+        "longitude": 77.31427049999999
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "Machine Learning companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:46.185204",
+      "source_type": "google_maps",
+      "company_name": "Intelligence Software Corporation Pvt Ltd",
+      "address": "G Floor, Incor Opulence, Gunjur Palya, Bengaluru, Karnataka 560087, India",
+      "phone": "+91 97396 68884",
+      "website": "http://intellsoftcorp.com/",
+      "rating": 5,
+      "reviews": 3,
+      "type": "Software company",
+      "domain": "intellsoftcorp.com",
+      "link": "http://intellsoftcorp.com/",
+      "coordinates": {
+        "latitude": 12.9198916,
+        "longitude": 77.7280248
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "Machine Learning companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:46.185204",
+      "source_type": "google_maps",
+      "company_name": "Continual Engine Pvt. Ltd.",
+      "address": "4th Floor, XMHV+GFW, ANSR Source India Private Limited, Doddanekundi Main Rd, Doddanekundi, Mahadevapura, Bengaluru, Karnataka 560037, India",
+      "phone": "",
+      "website": "http://continualengine.com/",
+      "rating": 4.6,
+      "reviews": 9,
+      "type": "Software company",
+      "domain": "continualengine.com",
+      "link": "http://continualengine.com/",
+      "coordinates": {
+        "latitude": 12.9791387,
+        "longitude": 77.69394059999999
+      },
+      "quality_score": 0.35
+    },
+    {
+      "query_used": "\"computer vision\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "query_type": "product_search",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:16:02.571671",
+      "source_type": "company_website",
+      "title": "AI-Powered Computer Vision Services",
+      "link": "https://www.prutech.com/in/services/ai/ai-powered-computer-vision/",
+      "domain": "prutech.com",
+      "snippet": "India India ▽ India ▽. USA · Mexico. Computer VisionUnlock the Power of Image and Video Data for Advanced Insights. Leverage AI-powered computer vision to ...",
+      "company_name": "Prutech",
+      "quality_score": 0.3
+    },
+    {
+      "query_used": "\"NLP\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "query_type": "product_search",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:16:13.133448",
+      "source_type": "company_website",
+      "title": "Natural Language Processing (NLP) - indiaum solutions",
+      "link": "https://indiaumsolutions.com/Services/natural-language-processing-nlp/",
+      "domain": "indiaumsolutions.com",
+      "snippet": "Indiaum Solutions creates top-quality training datasets through their fusion of NLP specialist talents with AI transcription functions. Our NLP workflows ...",
+      "company_name": "Natural Language Processing (NLP)",
+      "quality_score": 0.3
+    },
+    {
+      "query_used": "\"NLP\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "query_type": "product_search",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:16:13.133448",
+      "source_type": "company_website",
+      "title": "Outsource NLP Services - USA, Europe - Outsource2india",
+      "link": "https://www.outsource2india.com/data-science/artificial-intelligence/natural-language-processing-services.asp",
+      "domain": "outsource2india.com",
+      "snippet": "Outsource to India. Services Industries About Us How We Work Case ... NLP and AI Expertise. Our team is composed of seasoned professionals who have ...",
+      "company_name": "Outsource NLP Services",
+      "quality_score": 0.3
+    },
+    {
+      "query_used": "\"NLP\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "query_type": "product_search",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:16:13.133448",
+      "source_type": "company_website",
+      "title": "Nlp Development in India",
+      "link": "https://kraziocloud.com/services/nlp-development-in-india",
+      "domain": "kraziocloud.com",
+      "snippet": "Krazio Cloud offers nlp development in India ... AI Agent ... From automation to analytics, our AI-powered language solutions deliver efficiency and intelligence at ...",
+      "company_name": "Nlp Development in India",
+      "quality_score": 0.3
+    },
+    {
+      "query_used": "\"NLP\" \"AI\" (inurl:products OR inurl:solutions OR inurl:services) -\"top 10\" -\"top 5\" -\"best companies\" -list -ranking -forbes -inc.com -\"companies to watch\" -directory -reviews \"India\"",
+      "query_type": "product_search",
+      "expected_result": "company_website",
+      "found_at": "2026-01-26T13:16:13.133448",
+      "source_type": "company_website",
+      "title": "Top AI Development Company with Expert NLP Solutions",
+      "link": "https://www.shrigenesis.com/services/natural-language-processing",
+      "domain": "shrigenesis.com",
+      "snippet": "Extract meaningful insights from unstructured text with advanced NLP solutions for sentiment analysis, summarization, and trend detection. AI-Powered Chatbots.",
+      "company_name": "Top AI Development Company with Expert NLP Solutions",
+      "quality_score": 0.3
+    },
+    {
+      "query_used": "Machine Learning companies near India",
+      "query_type": "google_maps",
+      "expected_result": "local_business",
+      "found_at": "2026-01-26T13:15:46.185204",
+      "source_type": "google_maps",
+      "company_name": "YM Intelligence Tech",
+      "address": "",
+      "phone": "+91 98798 61531",
+      "website": "http://ymintelligencetech.com/",
+      "rating": 5,
+      "reviews": 2,
+      "type": "Software company",
+      "domain": "ymintelligencetech.com",
+      "link": "http://ymintelligencetech.com/",
+      "coordinates": {
+        "latitude": 21.0680074,
+        "longitude": 82.7525294
+      },
+      "quality_score": 0.2
+    }
+  ],
+  "filters_applied": {
+    "included_industries": [
+      "AI",
+      "Machine Learning"
+    ],
+    "required_keywords": [
+      "computer vision",
+      "NLP"
+    ],
+    "target_countries": [
+      "India",
+      "USA"
+    ],
+    "max_results": 50,
+    "language": "en",
+    "use_linkedin": true,
+    "use_google_maps": true
+  }
+}
