@@ -38,10 +38,13 @@ env/
 
 # Environment Variables
 .env
+.env.local
+*.env
 
 # Logs
 logs/
 *.log
+prospector.log
 
 # Data Files (except examples)
 data/input/*
@@ -71,3 +74,16 @@ htmlcov/
 .mypy_cache/
 .dmypy.json
 dmypy.json
+# Scraper Output
+crawler/output/*.json
+searp_api_demo/serp_results/*.json
+crawl_best/crawling_scrap/crawler/output/*.json
+crawl_best/crawling_scrap/filtered_companies_*.json
+
+# API Keys backup
+*.key
+credentials.json
+secrets/
+
+# Node modules (if any)
+node_modules/
