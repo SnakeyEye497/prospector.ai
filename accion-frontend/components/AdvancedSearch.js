@@ -53,7 +53,7 @@ export default function AdvancedSearch() {
           name="company"
           value={formData.company}
           onChange={handleChange}
-          className="w-full px-6 py-4 text-lg text-gray-700 border border-gray-300 rounded-full shadow-lg focus:ring-4 focus:ring-blue-500/30 focus:outline-none placeholder:text-gray-400"
+          className="w-full px-6 py-4 text-lg text-black border border-gray-300 rounded-full shadow-lg focus:ring-4 focus:ring-blue-500/30 focus:outline-none placeholder:text-gray-400"
         />
         <button
           type="button"
@@ -89,14 +89,14 @@ export default function AdvancedSearch() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {}
             <div className="space-y-4">
-              <h3 className="font-semibold text-gray-700 border-b pb-2">
+              <h3 className="font-semibold text-gray-400 border-b pb-2">
                 Industry & Keywords
               </h3>
               <input
                 name="incIndustries"
                 value={formData.incIndustries}
                 onChange={handleChange}
-                className="w-full p-2 border rounded placeholder:text-gray-400"
+                className="w-full p-2 border rounded text-black placeholder:text-gray-400"
                 placeholder="Included Industries (comma sep)"
               />
               <input
@@ -104,21 +104,21 @@ export default function AdvancedSearch() {
                 value={formData.excIndustries}
                 onChange={handleChange}
                 placeholder="Excluded Industries"
-                className="w-full p-2 border rounded placeholder:text-gray-400"
+                className="w-full p-2 border rounded text-black placeholder:text-gray-400"
               />
               <input
                 name="reqKeywords"
                 value={formData.reqKeywords}
                 onChange={handleChange}
                 placeholder="Required Keywords"
-                className="w-full p-2 border rounded placeholder:text-gray-400"
+                className="w-full p-2 border rounded text-black placeholder:text-gray-400"
               />
               <input
                 name="excKeywords"
                 value={formData.excKeywords}
                 onChange={handleChange}
                 placeholder="Excluded Keywords"
-                className="w-full p-2 border rounded placeholder:text-gray-400"
+                className="w-full p-2 border rounded text-black placeholder:text-gray-400"
               />
             </div>
 
@@ -134,7 +134,7 @@ export default function AdvancedSearch() {
                   value={formData.minEmployees}
                   onChange={handleChange}
                   placeholder="Min Employees"
-                  className="w-1/2 p-2 border rounded placeholder:text-gray-400"
+                  className="w-1/2 p-2 border rounded text-black placeholder:text-gray-400"
                 />
                 <input
                   type="number"
@@ -142,7 +142,7 @@ export default function AdvancedSearch() {
                   value={formData.maxEmployees}
                   onChange={handleChange}
                   placeholder="Max Employees"
-                  className="w-1/2 p-2 border rounded placeholder:text-gray-400"
+                  className="w-1/2 p-2 border rounded text-black placeholder:text-gray-400"
                 />
               </div>
               <input
@@ -150,14 +150,14 @@ export default function AdvancedSearch() {
                 value={formData.targetCountries}
                 onChange={handleChange}
                 placeholder="Target Countries (e.g. US, UK)"
-                className="w-full p-2 border rounded placeholder:text-gray-400"
+                className="w-full p-2 border rounded text-black placeholder:text-gray-400"
               />
               <input
                 name="excCountries"
                 value={formData.excCountries}
                 onChange={handleChange}
                 placeholder="Excluded Countries"
-                className="w-full p-2 border rounded placeholder:text-gray-400"
+                className="w-full p-2 border rounded text-black placeholder:text-gray-400"
               />
             </div>
 
@@ -172,14 +172,14 @@ export default function AdvancedSearch() {
                   value={formData.certifications}
                   onChange={handleChange}
                   placeholder="Required Certifications (e.g. ISO 9001)"
-                  className="w-full p-2 border rounded placeholder:text-gray-400"
+                  className="w-full p-2 border rounded text-black placeholder:text-gray-400"
                 />
                 <input
                   name="productCategories"
                   value={formData.productCategories}
                   onChange={handleChange}
                   placeholder="Product Categories (e.g. SaaS, Hardware)"
-                  className="w-full p-2 border rounded placeholder:text-gray-400"
+                  className="w-full p-2 border rounded text-black placeholder:text-gray-400"
                 />
               </div>
             </div>

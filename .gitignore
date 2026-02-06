@@ -87,3 +87,5 @@ secrets/
 
 # Node modules (if any)
 node_modules/
+venv
+.next

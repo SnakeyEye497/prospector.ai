@@ -19,9 +19,13 @@ import os
 import json
 from datetime import datetime
 import re
-from serpapi import GoogleSearch
+from serpapi.google_search import GoogleSearch
 import time
 from urllib.parse import urlparse
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 app = FastAPI(title="SERP API V2 - Smart Company Discovery")
 
@@ -290,9 +294,18 @@ class AdvancedSERPSearcher:
         try:
             search = GoogleSearch(params)
             results = search.get_dict()
+            
+            # Debug: Print what SERP API returned
+            if 'error' in results:
+                print(f"   SERP API ERROR: {results.get('error')}")
+            organic_count = len(results.get('organic_results', []))
+            print(f"   Raw results: {organic_count} organic, keys: {list(results.keys())[:5]}")
+            
             return results
         except Exception as e:
             print(f"Search failed: {e}")
+            import traceback
+            traceback.print_exc()
             return {}
     
     def extract_and_filter_companies(self, search_results: Dict, 
@@ -505,25 +518,51 @@ class AdvancedSERPSearcher:
             return 'company_website'
     
     def _extract_company_name(self, title: str, domain: str) -> str:
-        """Extract clean company name"""
+        """Extract clean company name from title or domain"""
         
-        # Remove common suffixes
-        title = re.sub(r'\s*[-|–]\s*.+$', '', title)
+        # List of generic page titles that should be replaced with domain name
+        GENERIC_TITLES = [
+            'home', 'welcome', 'official', 'about', 'about us', 'contact', 'contact us',
+            'careers', 'jobs', 'products', 'services', 'solutions', 'pricing',
+            'login', 'sign in', 'register', 'blog', 'news', 'updates',
+            'support', 'help', 'faq', 'privacy', 'terms', 'legal',
+            'company', 'our company', 'who we are', 'what we do'
+        ]
+        
+        # Clean the title first
+        original_title = title
+        
+        # Remove common suffixes after pipe, dash, or em-dash
+        title = re.sub(r'\s*[-|–—]\s*.+$', '', title)
         title = re.sub(r'\s*\|\s*.+$', '', title)
         
-        # Remove page type indicators
-        title = re.sub(r'\s*-\s*(About|Contact|Home|Products|Services).*$', '', title, flags=re.I)
+        # Remove page type indicators at the start or end
+        title = re.sub(r'^(About|Contact|Home|Products|Services|Careers|Jobs)\s*[-|:]\s*', '', title, flags=re.I)
+        title = re.sub(r'\s*[-|:]\s*(About|Contact|Home|Products|Services|Careers|Jobs).*$', '', title, flags=re.I)
         
         # Remove company type suffixes
-        title = re.sub(r'\s+(Inc\.?|LLC|Ltd\.?|Corporation|Corp\.?|Company|Co\.?|LLP|Limited|Pvt\.?)$', 
+        title = re.sub(r'\s+(Inc\.?|LLC|Ltd\.?|Corporation|Corp\.?|Company|Co\.?|LLP|Limited|Pvt\.?|Private)$', 
                       '', title, flags=re.IGNORECASE)
         
-        # If title is still too generic, try to extract from domain
-        if len(title) < 3 or title.lower() in ['home', 'welcome', 'official']:
-            domain_name = domain.split('.')[0]
-            title = domain_name.replace('-', ' ').title()
+        title = title.strip()
         
-        return title.strip()
+        # Check if title is generic and should be replaced with domain-based name
+        if len(title) < 3 or title.lower() in GENERIC_TITLES:
+            # Extract company name from domain
+            domain_name = domain.split('.')[0]  # Get first part before TLD
+            # Clean up domain name
+            domain_name = re.sub(r'[-_]', ' ', domain_name)  # Replace hyphens/underscores with spaces
+            title = domain_name.title()
+        
+        # Additional cleanup
+        title = re.sub(r'\s+', ' ', title).strip()
+        
+        # If still too short, use domain
+        if len(title) < 2:
+            domain_name = domain.split('.')[0]
+            title = domain_name.replace('-', ' ').replace('_', ' ').title()
+        
+        return title
     
     def _extract_location(self, text: str) -> Optional[str]:
         """Extract location from text"""
