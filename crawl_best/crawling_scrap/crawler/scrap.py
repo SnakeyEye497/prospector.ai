@@ -621,6 +621,240 @@ def run_intelligent_crawler(company_urls, output_file=None, use_gemini=True):
 
 
 if __name__ == '__main__':
+    # Enhanced extraction functions for better contact and business data extraction
+    
+    def extract_validated_emails(soup, page_text, domain):
+        """Extract and validate email addresses with smart filtering"""
+        emails = set()
+        
+        # Strategy 1: Look for mailto links (most reliable)
+        mailto_links = soup.find_all('a', href=re.compile(r'^mailto:', re.I))
+        for link in mailto_links:
+            email = link.get('href', '').replace('mailto:', '').split('?')[0].strip()
+            if email and '@' in email:
+                emails.add(email.lower())
+        
+        # Strategy 2: Contact sections (target specific areas)
+        contact_sections = soup.find_all(['section', 'div'], 
+                                       class_=re.compile(r'contact|footer|about', re.I))
+        for section in contact_sections:
+            section_text = section.get_text()
+            found = re.findall(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b', section_text)
+            emails.update([e.lower() for e in found])
+        
+        # Strategy 3: General text search with validation
+        all_emails = re.findall(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b', page_text)
+        emails.update([e.lower() for e in all_emails])
+        
+        # Filter out invalid emails
+        validated_emails = []
+        blacklist = [
+            'example.com', 'test.com', 'domain.com', 'email.com',
+            'wixpress.com', 'placeholder', 'yourcompany', '.jpg', '.png',
+            '.gif', '.pdf', 'sentry.io', 'gravatar', 'github'
+        ]
+        
+        for email in emails:
+            # Skip obvious non-emails
+            if any(bl in email.lower() for bl in blacklist):
+                continue
+            
+            # Skip image files and other assets
+            if email.endswith(('.jpg', '.jpeg', '.png', '.gif', '.pdf', '.svg')):
+                continue
+            
+            # Skip if email has suspicious patterns
+            if len(email.split('@')[0]) < 2:  # Too short username
+                continue
+            
+            # Prefer company domain emails
+            email_domain = email.split('@')[-1]
+            confidence = 0.5
+            
+            if domain and (domain in email_domain or email_domain in domain):
+                confidence += 0.3
+                
+            if any(prefix in email.lower() for prefix in ['info@', 'contact@', 'hello@', 'support@', 'sales@']):
+                confidence += 0.2
+                
+            validated_emails.append({
+                'email': email,
+                'confidence': round(confidence, 2),
+                'is_company_email': domain in email_domain if domain else False
+            })
+        
+        # Sort by confidence and limit results
+        validated_emails.sort(key=lambda x: x['confidence'], reverse=True)
+        return validated_emails[:5]
+    
+    def extract_validated_phones(soup, page_text):
+        """Extract and validate phone numbers"""
+        phones = set()
+        
+        # Strategy 1: Tel links (most reliable)
+        tel_links = soup.find_all('a', href=re.compile(r'^tel:', re.I))
+        for link in tel_links:
+            phone = link.get('href', '').replace('tel:', '').strip()
+            phones.add(phone)
+        
+        # Strategy 2: Contact sections
+        contact_sections = soup.find_all(['section', 'div'], 
+                                       class_=re.compile(r'contact|footer|about', re.I))
+        for section in contact_sections:
+            section_text = section.get_text()
+            # Better phone patterns
+            phone_patterns = [
+                r'\+?\d{1,4}[\s\-\.]?\(?\d{3,4}\)?[\s\-\.]?\d{3,4}[\s\-\.]?\d{3,4}',
+                r'\(\d{3}\)\s?\d{3}[\-\.]?\d{4}',
+                r'\+\d{1,3}\s?\d{2,4}\s?\d{3,4}\s?\d{3,4}'
+            ]
+            for pattern in phone_patterns:
+                found = re.findall(pattern, section_text)
+                phones.update(found)
+        
+        # Validate phone numbers
+        validated_phones = []
+        for phone in phones:
+            # Clean phone number
+            clean_phone = re.sub(r'\D', '', phone)
+            
+            # Skip if too short or too long
+            if len(clean_phone) < 10 or len(clean_phone) > 15:
+                continue
+                
+            # Skip if looks like other numbers (dates, IDs, etc.)
+            if phone.count('-') > 3 or any(char in phone for char in ['/', '.com', 'www']):
+                continue
+            
+            validated_phones.append({
+                'phone': phone,
+                'cleaned': clean_phone,
+                'confidence': 0.8 if phone.startswith(('+', '(')) else 0.6
+            })
+        
+        # Sort by confidence and limit results
+        validated_phones.sort(key=lambda x: x['confidence'], reverse=True)
+        return validated_phones[:3]
+    
+    def extract_social_media_links(soup):
+        """Extract social media profile links"""
+        social_media = {}
+        
+        social_patterns = {
+            'linkedin': r'linkedin\.com/(company|in)/([^/\s"\'<>]+)',
+            'twitter': r'twitter\.com/([^/\s"\'<>]+)',
+            'facebook': r'facebook\.com/([^/\s"\'<>]+)',
+            'instagram': r'instagram\.com/([^/\s"\'<>]+)',
+            'youtube': r'youtube\.com/(channel|c|user)/([^/\s"\'<>]+)',
+            'github': r'github\.com/([^/\s"\'<>]+)'
+        }
+        
+        all_links = soup.find_all('a', href=True)
+        for link in all_links:
+            href = link.get('href', '')
+            for platform, pattern in social_patterns.items():
+                match = re.search(pattern, href, re.I)
+                if match and platform not in social_media:
+                    social_media[platform] = href
+                    break
+        
+        return social_media
+    
+    def extract_location_data(soup):
+        """Extract company location information"""
+        location_info = {}
+        
+        # Look for structured data
+        address_elements = soup.find_all(attrs={'itemprop': re.compile(r'address', re.I)})
+        if address_elements:
+            location_info['structured_address'] = ' '.join([
+                elem.get_text(strip=True) for elem in address_elements
+            ])
+        
+        # Look for location in contact sections
+        contact_sections = soup.find_all(['section', 'div'], 
+                                       class_=re.compile(r'contact|location|address|office', re.I))
+        
+        locations = []
+        for section in contact_sections:
+            text = section.get_text()
+            # Look for address patterns
+            address_patterns = [
+                r'\d+\s+[A-Z][a-z\s]+(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr)',
+                r'[A-Z][a-z]+,\s*[A-Z]{2}\s*\d{5}',  # City, State ZIP
+                r'[A-Z][a-z\s]+,\s*[A-Z][a-z\s]+,\s*[A-Z]{2,}'  # City, State, Country
+            ]
+            
+            for pattern in address_patterns:
+                matches = re.findall(pattern, text)
+                locations.extend(matches)
+        
+        if locations:
+            location_info['detected_addresses'] = locations[:3]
+        
+        return location_info
+    
+    def extract_business_data(soup, full_text):
+        """Extract business intelligence data"""
+        business_info = {}
+        
+        # Employee count estimation
+        employee_patterns = [
+            r'(\d+[\+]?)\s*employees',
+            r'team of (\d+)',
+            r'(\d+[\+]?)\s*people',
+            r'over (\d+)\s*employees',
+            r'(\d+)[\+]?\s*member team'
+        ]
+        
+        for pattern in employee_patterns:
+            match = re.search(pattern, full_text.lower())
+            if match:
+                business_info['employee_count_mentioned'] = match.group(1)
+                break
+        
+        # Founding year
+        year_match = re.search(r'(?:founded|established|since)\s+(?:in\s+)?(\d{4})', full_text.lower())
+        if year_match:
+            year = int(year_match.group(1))
+            if 1800 <= year <= 2026:  # Reasonable year range
+                business_info['founded_year'] = year
+        
+        # Technology mentions
+        tech_keywords = [
+            'python', 'javascript', 'react', 'angular', 'nodejs', 'aws', 'azure',
+            'google cloud', 'docker', 'kubernetes', 'ai', 'machine learning', 
+            'artificial intelligence', 'blockchain', 'saas', 'api'
+        ]
+        
+        mentioned_tech = []
+        for tech in tech_keywords:
+            if tech.lower() in full_text.lower():
+                mentioned_tech.append(tech)
+        
+        if mentioned_tech:
+            business_info['technologies_mentioned'] = mentioned_tech[:10]
+        
+        # Industry keywords
+        industry_keywords = {
+            'software': ['software', 'development', 'programming', 'coding'],
+            'fintech': ['financial', 'banking', 'payment', 'fintech', 'finance'],
+            'healthcare': ['healthcare', 'medical', 'health', 'hospital', 'clinical'],
+            'ecommerce': ['ecommerce', 'retail', 'shopping', 'marketplace'],
+            'education': ['education', 'learning', 'school', 'university', 'training'],
+            'consulting': ['consulting', 'advisory', 'professional services']
+        }
+        
+        detected_industries = []
+        for industry, keywords in industry_keywords.items():
+            if any(keyword in full_text.lower() for keyword in keywords):
+                detected_industries.append(industry)
+        
+        if detected_industries:
+            business_info['likely_industries'] = detected_industries[:3]
+        
+        return business_info
+
     # Start FastAPI when run directly to expose a simple scraping endpoint
     # This endpoint is a lightweight alternative to the full Scrapy crawler
     # and is intended for quick integration with other services (like Insighter).
@@ -678,9 +912,12 @@ if __name__ == '__main__':
         full_text = ' '.join(soup.stripped_strings)
         full_text = re.sub(r'\s+', ' ', full_text).strip()[:20000]
 
-        # Contact extraction (basic)
-        emails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", resp.text))
-        phones = set(re.findall(r"\+?\d[\d\-\s()]{6,}\d", resp.text))
+        # Enhanced contact extraction with validation
+        emails = extract_validated_emails(soup, resp.text, result['domain'])
+        phones = extract_validated_phones(soup, resp.text)
+        social_media = extract_social_media_links(soup)
+        location_info = extract_location_data(soup)
+        business_info = extract_business_data(soup, full_text)
 
         result.update({
             'title': title,
@@ -688,8 +925,11 @@ if __name__ == '__main__':
             'headings': headings,
             'paragraphs': paragraphs,
             'list_items': list_items,
-            'emails': list(emails)[:5],
-            'phones': list(phones)[:3],
+            'emails': emails,
+            'phones': phones,
+            'social_media': social_media,
+            'location_info': location_info,
+            'business_info': business_info,
             'full_text': full_text,
         })
 

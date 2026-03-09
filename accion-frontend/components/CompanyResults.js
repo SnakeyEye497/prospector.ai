@@ -169,40 +169,65 @@ export default function CompanyResults({ searchResults, loading }) {
                 </td>
                 
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
-                    {company.industry || "Unknown"}
+                  <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                    company.industry === 'Unknown' ? 'bg-gray-100 text-gray-600' :
+                    company.industry.toLowerCase().includes('ai') ? 'bg-blue-100 text-blue-800' :
+                    company.industry.toLowerCase().includes('software') ? 'bg-purple-100 text-purple-800' :
+                    company.industry.toLowerCase().includes('healthcare') ? 'bg-green-100 text-green-800' :
+                    company.industry.toLowerCase().includes('finance') ? 'bg-yellow-100 text-yellow-800' :
+                    'bg-indigo-100 text-indigo-800'
+                  }`}>
+                    {company.industry === 'Unknown' ? '❓ Unknown' : company.industry}
                   </span>
                 </td>
                 
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {company.location || "Not specified"}
+                <td className="px-6 py-4 whitespace-nowrap text-sm">
+                  <div className="flex items-center space-x-1">
+                    <span className="text-gray-400">📍</span>
+                    <span className={company.location === 'Unknown' ? 'text-gray-400 italic' : 'text-gray-700'}>
+                      {company.location === 'Unknown' ? 'Location not specified' : company.location}
+                    </span>
+                  </div>
                 </td>
                 
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {company.employee_count || "Unknown"}
+                <td className="px-6 py-4 whitespace-nowrap text-sm">
+                  <div className="flex items-center space-x-1">
+                    <span className="text-gray-400">👥</span>
+                    <span className={company.employee_count === 'Unknown' ? 'text-gray-400 italic' : 'text-gray-700 font-medium'}>
+                      {company.employee_count === 'Unknown' ? 'Size unknown' : company.employee_count}
+                    </span>
+                  </div>
                 </td>
                 
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  <div className="space-y-1">
+                <td className="px-6 py-4 whitespace-nowrap text-sm">
+                  <div className="space-y-1.5">
                     {company.emails && company.emails.length > 0 && (
-                      <div className="flex items-center">
-                        <span className="text-xs">📧</span>
-                        <span className="ml-1 text-xs">{company.emails[0]}</span>
+                      <div className="flex items-center space-x-1">
+                        <span className="text-blue-500">📧</span>
+                        <span className="text-xs text-blue-600 hover:text-blue-800 cursor-pointer truncate max-w-[120px]" title={company.emails[0]}>
+                          {company.emails[0]}
+                        </span>
+                        {company.emails.length > 1 && (
+                          <span className="text-xs text-gray-400">+{company.emails.length - 1}</span>
+                        )}
                       </div>
                     )}
                     {company.phones && company.phones.length > 0 && (
-                      <div className="flex items-center">
-                        <span className="text-xs">📞</span>
-                        <span className="ml-1 text-xs">{company.phones[0]}</span>
+                      <div className="flex items-center space-x-1">
+                        <span className="text-green-500">📞</span>
+                        <span className="text-xs text-green-600 font-mono">{company.phones[0]}</span>
+                        {company.phones.length > 1 && (
+                          <span className="text-xs text-gray-400">+{company.phones.length - 1}</span>
+                        )}
                       </div>
                     )}
                     {company.social_media && company.social_media.linkedin && (
-                      <div className="flex items-center">
-                        <span className="text-xs">💼</span>
+                      <div className="flex items-center space-x-1">
+                        <span className="text-blue-600">💼</span>
                         <a 
                           href={company.social_media.linkedin} 
                           target="_blank" 
-                          className="ml-1 text-xs text-blue-600 hover:text-blue-800"
+                          className="text-xs text-blue-600 hover:text-blue-800 hover:underline"
                         >
                           LinkedIn
                         </a>
@@ -211,51 +236,65 @@ export default function CompanyResults({ searchResults, loading }) {
                     {(!company.emails || company.emails.length === 0) && 
                      (!company.phones || company.phones.length === 0) && 
                      (!company.social_media || !company.social_media.linkedin) && (
-                      <span className="text-gray-400 text-xs">No contact info</span>
+                      <div className="flex items-center space-x-1">
+                        <span className="text-gray-300">📝</span>
+                        <span className="text-gray-400 text-xs italic">No contact info</span>
+                      </div>
                     )}
                   </div>
                 </td>
                 
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-6 py-4 whitespace-nowrap text-sm">
                   <div className="max-w-xs">
                     {company.key_products && company.key_products.length > 0 ? (
-                      <div className="space-y-1">
+                      <div className="space-y-1.5">
                         {company.key_products.slice(0, 2).map((product, i) => (
-                          <span key={i} className="inline-block bg-gray-100 text-xs px-2 py-1 rounded mr-1">
+                          <span key={i} className="inline-block bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 text-xs px-2.5 py-1 rounded-full mr-1 mb-1 border border-blue-100">
                             {product}
                           </span>
                         ))}
                         {company.key_products.length > 2 && (
-                          <span className="text-xs text-gray-400">
-                            +{company.key_products.length - 2} more
-                          </span>
+                          <div className="text-xs text-blue-500 font-medium mt-1">
+                            +{company.key_products.length - 2} more products
+                          </div>
                         )}
                       </div>
                     ) : (
-                      <span className="text-gray-400 text-xs">No data</span>
+                      <div className="flex items-center space-x-1">
+                        <span className="text-gray-300">📦</span>
+                        <span className="text-gray-400 text-xs italic">No products listed</span>
+                      </div>
                     )}
                   </div>
                 </td>
                 
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="flex items-center">
+                  <div className="flex items-center space-x-3">
                     <div className="flex-1">
-                      <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="w-full bg-gray-200 rounded-full h-2.5">
                         <div 
-                          className={`h-2 rounded-full ${
-                            company.confidence_score > 0.8 ? 'bg-green-500' :
-                            company.confidence_score > 0.6 ? 'bg-yellow-500' : 'bg-red-500'
+                          className={`h-2.5 rounded-full transition-all duration-500 ${
+                            company.confidence_score > 0.8 ? 'bg-emerald-500 shadow-sm shadow-emerald-200' :
+                            company.confidence_score > 0.6 ? 'bg-amber-500 shadow-sm shadow-amber-200' : 'bg-red-500 shadow-sm shadow-red-200'
                           }`}
                           style={{ width: `${(company.confidence_score * 100)}%` }}
                         ></div>
                       </div>
                     </div>
-                    <span className="ml-2 text-xs text-gray-500">
-                      {(company.confidence_score * 100).toFixed(0)}%
-                    </span>
-                  </div>
-                  <div className="text-xs text-gray-400 mt-1">
-                    {company.data_completeness}
+                    <div className="text-right min-w-[60px]">
+                      <span className={`text-sm font-semibold ${
+                        company.confidence_score > 0.8 ? 'text-emerald-600' :
+                        company.confidence_score > 0.6 ? 'text-amber-600' : 'text-red-600'
+                      }`}>
+                        {(company.confidence_score * 100).toFixed(0)}%
+                      </span>
+                      <div className={`text-xs mt-1 px-2 py-0.5 rounded-full inline-block ${
+                        company.data_completeness === 'high' ? 'bg-emerald-100 text-emerald-700' :
+                        company.data_completeness === 'medium' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'
+                      }`}>
+                        {company.data_completeness}
+                      </div>
+                    </div>
                   </div>
                 </td>
                 
@@ -293,65 +332,158 @@ export default function CompanyResults({ searchResults, loading }) {
                 </button>
               </div>
               
-              <div className="space-y-4 max-h-96 overflow-y-auto">
-                <div>
-                  <h4 className="font-medium text-gray-700">Business Model</h4>
-                  <p className="text-sm text-gray-600">{selectedCompany.business_model || "Not available"}</p>
-                </div>
-                
-                <div>
-                  <h4 className="font-medium text-gray-700">Description</h4>
-                  <p className="text-sm text-gray-600">{selectedCompany.description || "Not available"}</p>
-                </div>
-                
-                <div>
-                  <h4 className="font-medium text-gray-700">Target Market</h4>
-                  <p className="text-sm text-gray-600">{selectedCompany.target_market || "Not specified"}</p>
-                </div>
-                
-                <div>
-                  <h4 className="font-medium text-gray-700">Competitive Advantages</h4>
-                  <ul className="text-sm text-gray-600 list-disc list-inside">
-                    {selectedCompany.competitive_advantages.length > 0 ? (
-                      selectedCompany.competitive_advantages.map((advantage, i) => (
-                        <li key={i}>{advantage}</li>
-                      ))
-                    ) : (
-                      <li>No data available</li>
-                    )}
-                  </ul>
-                </div>
-                
-                <div>
-                  <h4 className="font-medium text-gray-700">Certifications</h4>
-                  <div className="flex flex-wrap gap-2 mt-1">
-                    {selectedCompany.certifications.length > 0 ? (
-                      selectedCompany.certifications.map((cert, i) => (
-                        <span key={i} className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">
-                          {cert}
+              <div className="space-y-6 max-h-96 overflow-y-auto">
+                {/* Company Overview */}
+                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border border-blue-100">
+                  <div className="flex items-start space-x-3">
+                    <div className="flex-shrink-0 h-12 w-12">
+                      <div className="h-12 w-12 rounded-full bg-blue-500 flex items-center justify-center">
+                        <span className="text-white font-bold text-lg">
+                          {selectedCompany.company_name.charAt(0).toUpperCase()}
                         </span>
-                      ))
+                      </div>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-lg font-semibold text-gray-900">{selectedCompany.company_name}</h4>
+                      <div className="flex items-center space-x-4 mt-1">
+                        <span className="text-sm text-blue-600">{selectedCompany.domain}</span>
+                        <span className={`px-2 py-1 text-xs rounded-full ${
+                          selectedCompany.data_completeness === 'high' ? 'bg-emerald-100 text-emerald-700' :
+                          selectedCompany.data_completeness === 'medium' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'
+                        }`}>
+                          {selectedCompany.data_completeness} quality
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Key Information Grid */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <h5 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Industry</h5>
+                    <p className="text-sm font-medium text-gray-900">
+                      {selectedCompany.industry === 'Unknown' ? '🔍 Not specified' : selectedCompany.industry}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <h5 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Location</h5>
+                    <p className="text-sm font-medium text-gray-900">
+                      {selectedCompany.location === 'Unknown' ? '🌍 Not specified' : selectedCompany.location}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <h5 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Company Size</h5>
+                    <p className="text-sm font-medium text-gray-900">
+                      {selectedCompany.employee_count === 'Unknown' ? '👥 Not specified' : `👥 ${selectedCompany.employee_count}`}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <h5 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Business Model</h5>
+                    <p className="text-sm font-medium text-gray-900">
+                      {selectedCompany.business_model === 'Not specified' ? '💼 Not specified' : selectedCompany.business_model}
+                    </p>
+                  </div>
+                </div>
+                
+                <div>
+                  <h4 className="font-medium text-gray-700 mb-2">📝 Company Description</h4>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      {selectedCompany.description === 'No description available' ? 
+                        '📄 No description available for this company.' : 
+                        selectedCompany.description
+                      }
+                    </p>
+                  </div>
+                </div>
+                
+                <div>
+                  <h4 className="font-medium text-gray-700 mb-2">🎯 Target Market</h4>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    <p className="text-sm text-gray-600">
+                      {selectedCompany.target_market === 'Not specified' ? 
+                        '🔍 Target market information not available.' : 
+                        selectedCompany.target_market
+                      }
+                    </p>
+                  </div>
+                </div>
+
+                {/* Products & Services */}
+                <div>
+                  <h4 className="font-medium text-gray-700 mb-2">📦 Key Products & Services</h4>
+                  <div className="bg-gray-50 p-3 rounded-lg">
+                    {selectedCompany.key_products && selectedCompany.key_products.length > 0 ? (
+                      <div className="flex flex-wrap gap-2">
+                        {selectedCompany.key_products.map((product, i) => (
+                          <span key={i} className="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full border border-blue-200">
+                            {product}
+                          </span>
+                        ))}
+                      </div>
                     ) : (
-                      <span className="text-gray-400 text-sm">None listed</span>
+                      <p className="text-sm text-gray-500 italic">📦 No products or services listed.</p>
                     )}
                   </div>
                 </div>
                 
                 <div>
-                  <h4 className="font-medium text-gray-700">All Contact Information</h4>
-                  <div className="space-y-2 mt-1">
+                  <h4 className="font-medium text-gray-700 mb-2">📞 Complete Contact Information</h4>
+                  <div className="bg-gray-50 p-3 rounded-lg space-y-3">
                     <div>
-                      <span className="text-xs font-medium text-gray-500">Emails:</span>
+                      <h6 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Email Addresses</h6>
                       <div className="text-sm text-gray-600">
-                        {selectedCompany.emails.length > 0 ? selectedCompany.emails.join(", ") : "None found"}
+                        {selectedCompany.emails && selectedCompany.emails.length > 0 ? (
+                          <div className="space-y-1">
+                            {selectedCompany.emails.map((email, i) => (
+                              <div key={i} className="flex items-center space-x-2">
+                                <span className="text-blue-500">📧</span>
+                                <a href={`mailto:${email}`} className="text-blue-600 hover:text-blue-800 hover:underline">
+                                  {email}
+                                </a>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="text-gray-500 italic">📧 No email addresses found</span>
+                        )}
                       </div>
                     </div>
                     <div>
-                      <span className="text-xs font-medium text-gray-500">Phones:</span>
+                      <h6 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Phone Numbers</h6>
                       <div className="text-sm text-gray-600">
-                        {selectedCompany.phones.length > 0 ? selectedCompany.phones.join(", ") : "None found"}
+                        {selectedCompany.phones && selectedCompany.phones.length > 0 ? (
+                          <div className="space-y-1">
+                            {selectedCompany.phones.map((phone, i) => (
+                              <div key={i} className="flex items-center space-x-2">
+                                <span className="text-green-500">📞</span>
+                                <a href={`tel:${phone}`} className="text-green-600 hover:text-green-800 font-mono">
+                                  {phone}
+                                </a>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="text-gray-500 italic">📞 No phone numbers found</span>
+                        )}
                       </div>
                     </div>
+                    {selectedCompany.social_media?.linkedin && (
+                      <div>
+                        <h6 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Social Media</h6>
+                        <div className="text-sm">
+                          <a 
+                            href={selectedCompany.social_media.linkedin} 
+                            target="_blank"
+                            className="flex items-center space-x-2 text-blue-600 hover:text-blue-800 hover:underline"
+                          >
+                            <span>💼</span>
+                            <span>LinkedIn Profile</span>
+                          </a>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
