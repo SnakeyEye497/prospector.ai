@@ -207,8 +207,8 @@ class LinkedInPipelineOrchestrator:
         
         for company in companies:
             # Extract location information 
-            location = company.get("location", "").lower()
-            llm_headquarters = company.get("llm_headquarters", "").lower()
+            location = (company.get("location") or "").lower()
+            llm_headquarters = (company.get("llm_headquarters") or "").lower()
             company_name = company.get("name", "Unknown")
             
             # Check target countries filter
@@ -241,7 +241,7 @@ class LinkedInPipelineOrchestrator:
                     continue
             
             # Check employee count filters
-            employee_count_str = company.get("employee_count", "").lower()
+            employee_count_str = (company.get("employee_count") or "").lower()
             if criteria.min_employee_size or criteria.max_employee_size:
                 # Parse employee count from various formats
                 employee_count = self._parse_employee_count(employee_count_str)
