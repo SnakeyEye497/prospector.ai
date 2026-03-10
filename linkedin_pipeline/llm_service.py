@@ -1,11 +1,12 @@
 """
 LLM Service for Company Discovery
-Supports multiple LLM providers: OpenAI, Groq, Gemini, and local Ollama
+Supports OpenAI, Gemini, and Groq (fallback).
+Provider order: OpenAI → Gemini → Groq
+Groq is used automatically when OpenAI and Gemini keys are absent.
 """
 
 import os
 import json
-import requests
 import asyncio
 from typing import Dict, List, Optional, Any
 import openai
@@ -23,10 +24,8 @@ class LLMService:
     def __init__(self):
         # API keys from environment
         self.openai_api_key = os.getenv("OPENAI_API_KEY")
-        self.groq_api_key = os.getenv("GROQ_API_KEY")  
+        self.groq_api_key = os.getenv("GROQ_API_KEY")
         self.gemini_api_key = os.getenv("GEMINI_API_KEY")
-        self.ollama_url = os.getenv("OLLAMA_API_URL", "http://127.0.0.1:11434")
-        self.ollama_model = os.getenv("OLLAMA_MODEL", "llama3.2")
         self.preferred_model = os.getenv("LLM_MODEL", "gpt-4o")
         
         # Initialize clients
@@ -37,13 +36,10 @@ class LLMService:
         # OpenAI
         if self.openai_api_key:
             openai.api_key = self.openai_api_key
-        
+
         # Groq
-        if self.groq_api_key:
-            self.groq_client = Groq(api_key=self.groq_api_key)
-        else:
-            self.groq_client = None
-            
+        self.groq_client = Groq(api_key=self.groq_api_key) if self.groq_api_key else None
+
         # Gemini
         if self.gemini_api_key:
             genai.configure(api_key=self.gemini_api_key)
@@ -54,12 +50,11 @@ class LLMService:
         Returns list of companies with LinkedIn URLs
         """
         
-        # Try providers in order of preference
+        # Try providers in order: OpenAI first, then Gemini, then Groq as fallback
         providers = [
             ("openai", self._call_openai),
-            ("groq", self._call_groq), 
             ("gemini", self._call_gemini),
-            ("ollama", self._call_ollama)
+            ("groq", self._call_groq),   # Groq is the last-resort fallback
         ]
         
         for provider_name, provider_func in providers:
@@ -97,8 +92,6 @@ class LLMService:
             return bool(self.groq_api_key)
         elif provider == "gemini":
             return bool(self.gemini_api_key)
-        elif provider == "ollama":
-            return True  # Always available if running
         return False
     
     async def _call_openai(self, prompt: str) -> Optional[str]:
@@ -113,11 +106,11 @@ class LLMService:
             response = client.chat.completions.create(
                 model=self.preferred_model,
                 messages=[
-                    {"role": "system", "content": "You are a business intelligence assistant. Return only valid JSON."},
+                    {"role": "system", "content": "You are a business intelligence assistant. Return only valid JSON arrays. Never truncate your response."},
                     {"role": "user", "content": prompt}
                 ],
                 temperature=0.3,
-                max_tokens=4000
+                max_tokens=8192
             )
             return response.choices[0].message.content.strip()
         except Exception as e:
@@ -131,13 +124,13 @@ class LLMService:
             
         try:
             response = self.groq_client.chat.completions.create(
-                model="mixtral-8x7b-32768",
+                model="llama-3.3-70b-versatile",
                 messages=[
-                    {"role": "system", "content": "You are a business intelligence assistant. Return only valid JSON."},
+                    {"role": "system", "content": "You are a business intelligence assistant. Return only valid JSON arrays. Never truncate your response."},
                     {"role": "user", "content": prompt}
                 ],
                 temperature=0.3,
-                max_tokens=4000
+                max_tokens=8192
             )
             return response.choices[0].message.content.strip()
         except Exception as e:
@@ -150,12 +143,13 @@ class LLMService:
             return None
             
         try:
-            model = genai.GenerativeModel('gemini-1.5-flash')  # Updated model name
+            gemini_model = os.getenv("DEFAULT_LLM_MODEL", "gemini-2.0-flash")
+            model = genai.GenerativeModel(gemini_model)
             response = model.generate_content(
-                f"You are a business intelligence assistant. Return only valid JSON.\n\n{prompt}",
+                f"You are a business intelligence assistant. Return only a valid JSON array, nothing else. Do not truncate.\n\n{prompt}",
                 generation_config=genai.types.GenerationConfig(
                     temperature=0.3,
-                    max_output_tokens=4000
+                    max_output_tokens=8192
                 )
             )
             return response.text.strip()
@@ -163,36 +157,27 @@ class LLMService:
             print(f"[LLM] Gemini error: {e}")
             return None
     
-    async def _call_ollama(self, prompt: str) -> Optional[str]:
-        """Call local Ollama API"""
-        try:
-            response = requests.post(
-                f"{self.ollama_url}/api/generate",
-                json={
-                    "model": self.ollama_model,
-                    "prompt": f"You are a business intelligence assistant. Return only valid JSON.\n\n{prompt}",
-                    "stream": False,
-                    "options": {
-                        "temperature": 0.3,
-                        "num_predict": 4000
-                    }
-                },
-                timeout=120
-            )
-            
-            if response.status_code == 200:
-                data = response.json()
-                return data.get("response", "").strip()
-            else:
-                print(f"[LLM] Ollama returned status {response.status_code}")
-                return None
-                
-        except Exception as e:
-            print(f"[LLM] Ollama error: {e}")
-            return None
-    
+    def _repair_truncated_json(self, text: str) -> str:
+        """
+        Attempt to repair a JSON array that was cut off mid-stream.
+        Keeps only the complete objects (those that end with '}') and closes the array.
+        """
+        text = text.strip()
+        # Find the last complete object boundary
+        last_complete = text.rfind("},")
+        if last_complete == -1:
+            last_complete = text.rfind("}")
+        if last_complete != -1:
+            repaired = text[:last_complete + 1].rstrip(",").rstrip()
+            # Ensure it starts with '['
+            if not repaired.startswith("["):
+                repaired = "[" + repaired
+            repaired += "]"
+            return repaired
+        return text
+
     def _parse_json_response(self, response: str) -> Optional[List[Dict]]:
-        """Parse JSON response from LLM"""
+        """Parse JSON response from LLM, with recovery for truncated arrays"""
         try:
             # Clean the response - remove markdown code blocks if present
             response = response.strip()
@@ -202,9 +187,15 @@ class LLMService:
                 response = response[3:]
             if response.endswith("```"):
                 response = response[:-3]
-            
-            # Parse JSON
-            data = json.loads(response.strip())
+            response = response.strip()
+
+            # Try to parse as-is first; if it fails, attempt truncation repair
+            try:
+                data = json.loads(response)
+            except json.JSONDecodeError:
+                print("[LLM] JSON parse failed, attempting truncation repair...")
+                response = self._repair_truncated_json(response)
+                data = json.loads(response)
             
             # Validate structure
             if isinstance(data, list):

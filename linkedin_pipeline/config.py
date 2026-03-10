@@ -37,9 +37,8 @@ DEFAULT_CONFIG = {
     # API Endpoints
     "endpoints": {
         "openai": "https://api.openai.com/v1/chat/completions",
-        "groq": "https://api.groq.com/openai/v1/chat/completions", 
-        "apify": "https://api.apify.com/v2",
-        "ollama": "http://127.0.0.1:11434"
+        "groq": "https://api.groq.com/openai/v1/chat/completions",
+        "apify": "https://api.apify.com/v2"
     }
 }
 
@@ -77,9 +76,7 @@ class LinkedInPipelineConfig:
         if os.getenv("MAX_COMPANIES"):
             self.config["pipeline"]["max_companies"] = int(os.getenv("MAX_COMPANIES", 50))
         
-        # Endpoint overrides
-        if os.getenv("OLLAMA_API_URL"):
-            self.config["endpoints"]["ollama"] = os.getenv("OLLAMA_API_URL")
+        # (No additional endpoint overrides required)
     
     def get(self, key_path: str, default: Any = None) -> Any:
         """Get configuration value using dot notation (e.g., 'llm.temperature')"""
@@ -117,18 +114,12 @@ class LinkedInPipelineConfig:
         
         api_key_mapping = {
             "openai": "OPENAI_API_KEY",
-            "groq": "GROQ_API_KEY", 
+            "groq": "GROQ_API_KEY",
             "gemini": "GEMINI_API_KEY",
             "apify": "APIFY_API_KEY"
         }
-        
-        if api_name in api_key_mapping:
-            return bool(os.getenv(api_key_mapping[api_name]))
-        elif api_name == "ollama":
-            # Ollama doesn't need API key, just check if URL is set
-            return True
-        else:
-            return False
+
+        return bool(os.getenv(api_key_mapping[api_name])) if api_name in api_key_mapping else False
 
 # Global configuration instance
 config = LinkedInPipelineConfig()
